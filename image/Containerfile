@@ -1,0 +1,32 @@
+ARG FEDORA_RELEASE=45
+FROM quay.io/fedora/fedora-bootc:${FEDORA_RELEASE}
+
+COPY packages.txt /tmp/packages.txt
+RUN set -eux; \
+    grep -Ev '^[[:space:]]*(#|$)' /tmp/packages.txt \
+      | xargs dnf -y install --setopt=install_weak_deps=False --setopt=tsflags=nodocs; \
+    command -v llama-server; \
+    dnf clean all; rm -f /tmp/packages.txt
+
+COPY rootfs/ /
+
+RUN set -eux; \
+    chmod 0755 /usr/bin/vela-apps /usr/bin/vela-audit /usr/bin/midnight /usr/bin/midnight-app /usr/bin/nightwatch; \
+    mkdir -p /etc/flatpak/remotes.d; \
+    curl -fsSL --retry 5 https://dl.flathub.org/repo/flathub.flatpakrepo \
+      -o /etc/flatpak/remotes.d/flathub.flatpakrepo; \
+    dconf update; \
+    sed -i -e 's/^NAME=.*/NAME="Vela"/' \
+           -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Vela (a Fedora Remix)"/' /usr/lib/os-release; \
+    systemctl set-default graphical.target; \
+    systemctl disable sshd.service sshd.socket || true; \
+    systemctl enable firewalld.service avahi-daemon.service switcheroo-control.service; \
+    systemctl enable gdm.service NetworkManager.service bluetooth.service cups.socket vela-apps.service bootc-fetch-apply-updates.timer; \
+    mkdir -p /etc/yum.repos.d; \
+    for f in /usr/share/dnf5/repos.d/*.repo; do \
+      [ -e "$f" ] || continue; \
+      t="/etc/yum.repos.d/$(basename "$f")"; \
+      [ -e "$t" ] || ln -s "../../usr/share/dnf5/repos.d/$(basename "$f")" "$t"; \
+    done
+
+RUN bootc container lint

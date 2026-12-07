@@ -1,0 +1,7 @@
+[Unit]
+Description=M!dn?ght local model server
+ConditionPathExists=%h/.local/share/midnight/model.gguf
+
+[Service]
+ExecStart=/usr/bin/llama-server -m %h/.local/share/midnight/model.gguf --host 127.0.0.1 --port 8088 --jinja -c 8192 --sleep-idle-seconds 600
+Restart=on-failure

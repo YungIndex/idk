@@ -1,0 +1,29 @@
+# Defaults only. Nothing is locked: you and M!dn?ght can change any of it.
+[org/gnome/desktop/interface]
+accent-color='teal'
+color-scheme='prefer-dark'
+font-name='Noto Sans 11'
+enable-hot-corners=true
+
+[org/gnome/desktop/wm/preferences]
+button-layout='appmenu:close'
+
+[org/gnome/mutter]
+dynamic-workspaces=true
+experimental-features=['variable-refresh-rate']
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/vela/vela.svg'
+picture-uri-dark='file:///usr/share/backgrounds/vela/vela.svg'
+
+[org/gnome/desktop/peripherals/touchpad]
+tap-to-click=true
+
+[org/gnome/settings-daemon/plugins/color]
+night-light-enabled=true
+
+[org/gnome/software]
+download-updates=false
+
+[org/gnome/shell]
+favorite-apps=['org.mozilla.firefox.desktop','org.gnome.Nautilus.desktop','com.valvesoftware.Steam.desktop','org.vela.Midnight.desktop','org.gnome.Ptyxis.desktop','org.gnome.Settings.desktop']

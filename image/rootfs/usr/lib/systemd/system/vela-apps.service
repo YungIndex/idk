@@ -1,0 +1,15 @@
+[Unit]
+Description=Install Vela's bundled apps
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/vela/apps-done
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/vela-apps install
+Restart=on-failure
+RestartSec=2min
+
+[Install]
+WantedBy=multi-user.target

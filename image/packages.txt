@@ -1,0 +1,107 @@
+# Every package Vela adds on top of fedora-bootc. Weak dependencies are off,
+# so anything needed at runtime must be listed here.
+
+# desktop
+gdm
+gnome-shell
+gnome-session-wayland-session
+gnome-settings-daemon
+gnome-control-center
+gnome-initial-setup
+gnome-keyring
+gnome-keyring-pam
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+xdg-user-dirs-gtk
+xorg-x11-server-Xwayland
+plymouth
+google-noto-sans-vf-fonts
+google-noto-sans-mono-vf-fonts
+google-noto-sans-cjk-vf-fonts
+google-noto-color-emoji-fonts
+
+# built-in apps
+nautilus
+ptyxis
+gnome-text-editor
+loupe
+papers
+gnome-calculator
+gnome-software
+gnome-disk-utility
+flatpak
+
+# graphics and audio
+mesa-dri-drivers
+mesa-vulkan-drivers
+vulkan-loader
+pipewire
+pipewire-alsa
+pipewire-pulseaudio
+wireplumber
+
+# wifi, network, bluetooth
+NetworkManager-wifi
+NetworkManager-wwan
+NetworkManager-ppp
+NetworkManager-openvpn-gnome
+NetworkManager-openconnect-gnome
+wpa_supplicant
+wireless-regdb
+ModemManager
+iwlwifi-dvm-firmware
+iwlwifi-mvm-firmware
+brcmfmac-firmware
+mt7xxx-firmware
+realtek-firmware
+atheros-firmware
+amd-gpu-firmware
+intel-gpu-firmware
+nvidia-gpu-firmware
+bluez
+bluez-obexd
+gnome-bluetooth
+
+# hardware and compatibility
+firewalld
+glibc-all-langpacks
+alsa-sof-firmware
+alsa-ucm
+switcheroo-control
+avahi
+nss-mdns
+gvfs-fuse
+gvfs-mtp
+gvfs-smb
+cups
+cups-filters
+fwupd
+fprintd-pam
+tuned-ppd
+zram-generator-defaults
+exfatprogs
+ntfs-3g
+ntfsprogs
+7zip
+unzip
+zip
+ffmpeg-free
+
+# gaming (Fedora repos only)
+steam-devices
+gamescope
+gamemode
+mangohud
+glibc.i686
+mesa-dri-drivers.i686
+mesa-vulkan-drivers.i686
+vulkan-loader.i686
+
+# M!dn?ght
+llama-cpp
+python3
+python3-gobject
+gtk4
+libadwaita
+libnotify
+curl

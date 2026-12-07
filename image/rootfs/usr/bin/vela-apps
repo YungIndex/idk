@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Installs the bundled apps from Flathub. Safe to run again at any time.
+#   vela-apps install | status | notify
+set -uo pipefail
+LIST="${VELA_APPS_LIST:-/usr/share/vela/apps.list}"
+STATE="${VELA_STATE_DIR:-/var/lib/vela}"
+
+missing() {
+  while read -r app; do
+    [[ -z $app || $app == \#* ]] && continue
+    flatpak info "$app" >/dev/null 2>&1 </dev/null || echo "$app"
+  done < "$LIST"
+}
+
+case "${1:-status}" in
+  install)
+    mkdir -p "$STATE"
+    failed=0
+    for app in $(missing); do
+      echo "Installing $app"
+      flatpak install --system --noninteractive -y flathub "$app" </dev/null || failed=1
+    done
+    if (( failed )); then echo "Some apps failed; will retry." >&2; exit 1; fi
+    touch "$STATE/apps-done"
+    ;;
+  status)
+    m=$(missing)
+    if [[ -z $m ]]; then echo "All apps are installed."; else printf 'Still to install:\n%s\n' "$m"; fi
+    ;;
+  notify)
+    [[ -e $STATE/apps-done ]] && exit 0
+    notify-send -a Vela "Setting up your apps" "Steam, Firefox and the rest are downloading. This needs internet."
+    until [[ -e $STATE/apps-done ]]; do sleep 30; done
+    notify-send -a Vela "Your apps are ready" "Find them in the app overview."
+    ;;
+  *) echo "usage: vela-apps install|status|notify" >&2; exit 2 ;;
+esac

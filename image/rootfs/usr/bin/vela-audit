@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs inside the built image. Fails on broken essentials, warns on budget overruns.
+set -uo pipefail
+fail=0
+need() { if "$@" >/dev/null 2>&1; then echo "PASS  $*"; else echo "FAIL  $*"; fail=1; fi; }
+
+need grep -qx 'ID=fedora' /usr/lib/os-release
+for p in gnome-shell gdm flatpak NetworkManager-wifi bluez llama-cpp steam-devices gamescope; do
+  need rpm -q "$p"
+done
+for c in llama-server midnight nightwatch vela-apps; do need command -v "$c"; done
+need test -s /etc/dconf/db/local
+need systemctl is-enabled firewalld.service
+if systemctl is-enabled sshd.service >/dev/null 2>&1; then echo "FAIL  remote login (sshd) is on"; fail=1; fi
+need test -s /etc/flatpak/remotes.d/flathub.flatpakrepo
+need python3 -c 'import gi; gi.require_version("Adw","1"); from gi.repository import Adw'
+for p in firefox libreoffice-core; do
+  if rpm -q "$p" >/dev/null 2>&1; then echo "FAIL  $p is installed as an RPM"; fail=1; fi
+done
+
+count=$(rpm -qa | wc -l)
+bytes=$(rpm -qa --qf '%{SIZE}\n' | awk '{s+=$1} END {printf "%.0f", s}')
+echo "INFO  RPMs: $count (budget 1100)"
+echo "INFO  RPM payload: $bytes bytes (budget 3500000000)"
+(( count <= 1100 )) || echo "WARN  RPM count is over budget"
+(( bytes <= 3500000000 )) || echo "WARN  size is over budget"
+exit "$fail"

@@ -1,0 +1,49 @@
+#!/usr/bin/python3
+"""midnight [setup | undo | question...]"""
+import sys
+sys.path.insert(0, "/usr/lib/vela")
+import midnight_core as m
+
+
+def confirm(q):
+    try:
+        return input(f"{q} [y/N] ").strip().lower() == "y"
+    except EOFError:
+        return False
+
+
+def main(argv):
+    box = m.Toolbox(confirm=confirm)
+    if argv[:1] == ["setup"]:
+        print("Downloading the model (2.7 GB)...")
+        m.download_model()
+        print("Ready.")
+        return
+    if argv[:1] == ["undo"]:
+        print(box.call("undo", {"change_id": argv[1] if len(argv) > 1 else ""}))
+        return
+    m.start_engine()
+    history = [{"role": "system", "content": m.SYSTEM}]
+    show = lambda n, a, r: print(f"  · {n}: {r.splitlines()[0][:120] if r else ''}")
+    one_shot = " ".join(argv)
+    while True:
+        try:
+            text = one_shot or input("you> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        if text:
+            history.append({"role": "user", "content": text})
+            try:
+                print(m.chat(history, box, show))
+            except (OSError, KeyError, ValueError) as e:
+                print(f"Problem: {e}")
+        if one_shot:
+            return
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (RuntimeError, OSError) as e:
+        sys.exit(str(e))

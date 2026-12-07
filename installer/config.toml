@@ -1,0 +1,6 @@
+# The installer asks for language and disk. Your name and password are asked
+# on first boot by GNOME's own setup screen. No default user, no default password.
+[customizations.installer.kickstart]
+contents = """
+graphical
+"""

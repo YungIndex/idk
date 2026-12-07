@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=M!dn?ght
+Comment=Local assistant
+Exec=/usr/bin/midnight-app
+Icon=vela
+Categories=Utility;

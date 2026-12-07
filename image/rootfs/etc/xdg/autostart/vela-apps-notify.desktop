@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Vela app setup
+Exec=/usr/bin/vela-apps notify
+NoDisplay=true
+OnlyShowIn=GNOME;
