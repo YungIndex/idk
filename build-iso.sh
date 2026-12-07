@@ -26,7 +26,7 @@ podman run --rm --privileged --pull=newer \
   -v "$PWD/installer/config.toml:/config.toml:ro" \
   -v "$PWD/output:/output" \
   -v /var/lib/containers/storage:/var/lib/containers/storage \
-  "$BUILDER" --type anaconda-iso --rootfs btrfs --use-librepo=True "$IMAGE"
+  "$BUILDER" --type anaconda-iso --rootfs btrfs --use-librepo=false "$IMAGE"
 
 mv -f output/bootiso/install.iso "output/vela-${FEDORA_RELEASE}-x86_64.iso"
 (cd output && sha256sum "vela-${FEDORA_RELEASE}-x86_64.iso" | tee SHA256SUMS)
